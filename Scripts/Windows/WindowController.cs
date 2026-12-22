@@ -1,6 +1,7 @@
+using System.Xml;
 using UnityEngine;
 
-public class WindowController : MonoBehaviour, ICloseable
+public class WindowController : MonoBehaviour, ICloseable, IRessetable
 {
     [Header("Настройки")]
     public bool isFinishWindow = false;
@@ -8,6 +9,9 @@ public class WindowController : MonoBehaviour, ICloseable
     private Vector2 startTransformPosition;
     public bool IsClosed { get; private set; } = false;
 
+    [SerializeField] private string uniqueId;
+    public string UniqueId => uniqueId;
+    public bool IsDestroyed => IsClosed;
 
     private void Start()
     {
@@ -36,5 +40,11 @@ public class WindowController : MonoBehaviour, ICloseable
     public GameObject GetGameObject()
     {
         return gameObject;
+    }
+
+    public void ResetState()
+    {
+        IsClosed = false;
+        gameObject.SetActive(true);
     }
 }

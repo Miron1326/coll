@@ -3,6 +3,8 @@ using UnityEngine;
 public class PlayerFunctions : MonoBehaviour, IDamageble
 {
     private Vector2 _startPositionPlayer;
+    public Checkpoint _lastCheckpoint;
+
     [SerializeField] private Animation animationWinWindow;
 
     private void Start()
@@ -10,10 +12,24 @@ public class PlayerFunctions : MonoBehaviour, IDamageble
         _startPositionPlayer = transform.position;
     }
 
+    public void SetCheckpoint(Checkpoint checkpoint)
+    {
+        _lastCheckpoint = checkpoint;
+    }
+
+    void OnEnable() => PlayerEvents.OnCheckpointActivated += SetCheckpoint;
+    void OnDisable() => PlayerEvents.OnCheckpointActivated -= SetCheckpoint;
+
     public void TakeDamage()
     {
-        transform.position = _startPositionPlayer;
+        // Определяем точку респавна: чекпоинт или стартовая
+        Vector2 respawnPosition = _lastCheckpoint != null
+            ? _lastCheckpoint.GetTransform().position
+            : _startPositionPlayer;
+
+        transform.position = respawnPosition;
         transform.rotation = Quaternion.identity;
+
         PlayerEvents.DeadthPlayer();
         PlayerEvents.RestartWorld();
     }
@@ -21,5 +37,10 @@ public class PlayerFunctions : MonoBehaviour, IDamageble
     public void PlayerWin()
     {
         animationWinWindow.Play();
+    }
+
+    public Transform GetTransform()
+    {
+        return transform;
     }
 }

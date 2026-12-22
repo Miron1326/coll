@@ -14,4 +14,9 @@ public class DeadthZone : MonoBehaviour, IDamage
             Damage(damageable);
         }
     }
+
+    public void Restart()
+    {
+        throw new System.NotImplementedException();
+    }
 }
