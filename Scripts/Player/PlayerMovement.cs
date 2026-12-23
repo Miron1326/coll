@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
 {
-
+    private Animator animator;
     public string[] tagsToAnimateAndJumps;
 
     private float _playerSpeed = 8f;
@@ -25,13 +25,23 @@ public class PlayerMovement : MonoBehaviour
     {
         _rb = GetComponent<Rigidbody2D>();
         originalScale = transform.localScale;
+        animator = GetComponent<Animator>();
     }
 
     private void Update()
     {
+        //Анимации
+        float moveX = 0f;
+        if (Input.GetKey(_keyMovementLeft)) moveX = -1f;
+        if (Input.GetKey(_keyMovementRight)) moveX = 1f;
+
+        animator.SetFloat("Speed", Mathf.Abs(moveX));
+        animator.SetBool("IsGrounded", IsGrounded());
+
+        //Проверки
+
         bool isGrounded = IsGrounded();
         typeUnderPlayer = GetGroundUnderType();
-
 
         // ПРЫЖОК
         if (Input.GetKeyDown(_keyJump) && isGrounded)
@@ -71,7 +81,8 @@ public class PlayerMovement : MonoBehaviour
     private void FixedUpdate()
     {
         float moveX = 0f;
-
+        animator.SetFloat("Speed", moveX);
+        animator.SetBool("IsGrounded", IsGrounded());
         if (Input.GetKey(_keyMovementLeft)) moveX = -1f;
         if (Input.GetKey(_keyMovementRight)) moveX = 1f;
 
