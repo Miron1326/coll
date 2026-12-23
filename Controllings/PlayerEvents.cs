@@ -7,6 +7,7 @@ public static class PlayerEvents
     public static event Action OnPlayerDeath;
     public static event Action OnMouseClick;
     public static event Action OnWorldRestart;
+    public static event Action<Checkpoint> OnCheckpointActivated;
 
 
     //________________________________________________________________
@@ -15,4 +16,5 @@ public static class PlayerEvents
     public static void DeadthPlayer() => OnPlayerDeath?.Invoke();
     public static void MouseClick() => OnMouseClick?.Invoke();
     public static void RestartWorld() => OnWorldRestart?.Invoke();
+    public static void CheckPointEnter(Checkpoint checkpoint) => OnCheckpointActivated?.Invoke(checkpoint);
 }
